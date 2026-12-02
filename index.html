@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love & Attraction Survey ❤️</title>
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Segoe UI',Arial,sans-serif;
+    background: linear-gradient(160deg,#ffe6f0 0%,#ffd6e8 40%,#ffe9f2 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    padding:20px 12px 60px;
+  }
+
+  .float-emoji {
+    position:fixed;
+    bottom:-60px;
+    font-size:26px;
+    opacity:.75;
+    animation: floatUp linear infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  @keyframes floatUp {
+    0% { transform:translateY(0) rotate(0deg); opacity:0; }
+    10% { opacity:.8; }
+    100% { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+  }
+
+  .container {
+    position:relative;
+    z-index:2;
+    max-width:520px;
+    margin:0 auto;
+    background:rgba(255,255,255,.92);
+    border-radius:20px;
+    padding:28px 20px;
+    box-shadow:0 8px 30px rgba(200,50,120,.25);
+  }
+
+  .banner {
+    width:100%;
+    max-width:340px;
+    height:auto;
+    display:block;
+    margin:0 auto 14px;
+    border-radius:14px;
+  }
+
+  h1 {
+    color:#7b1fa2;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:1.35rem;
+    text-align:center;
+    line-height:1.35;
+    margin-bottom:10px;
+  }
+
+  h2 {
+    color:#111;
+    font-weight:700;
+    font-size:1.05rem;
+    text-align:center;
+    margin-bottom:16px;
+  }
+
+  p.body {
+    color:#222;
+    font-size:.98rem;
+    line-height:1.55;
+    margin-bottom:12px;
+    text-align:center;
+  }
+
+  .green {
+    color:#1b7a1b;
+    font-weight:700;
+  }
+
+  .btn {
+    display:block;
+    width:100%;
+    padding:16px 12px;
+    border:none;
+    border-radius:12px;
+    font-size:1.05rem;
+    font-weight:700;
+    cursor:pointer;
+    text-align:center;
+    transition:transform .15s, box-shadow .15s;
+    text-decoration:none;
+  }
+
+  .btn:active { transform:scale(.97); }
+
+  .btn-green {
+    background:linear-gradient(90deg,#e91e63,#ad1457);
+    color:#fff;
+    box-shadow:0 4px 14px rgba(233,30,99,.4);
+  }
+
+  .btn-black {
+    background:#111;
+    color:#fff;
+  }
+
+  .btn-option {
+    background:#fff;
+    color:#333;
+    border:2px solid #e91e63;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+
+  .btn-option:hover { background:#fce4ec; }
+
+  .btn-reward {
+    background:linear-gradient(90deg,#ff9800,#f57c00);
+    color:#fff;
+    box-shadow:0 4px 14px rgba(245,124,0,.4);
+    margin-bottom:12px;
+  }
+
+  textarea, input[type=email] {
+    width:100%;
+    padding:14px;
+    border:2px solid #e0a3c0;
+    border-radius:10px;
+    font-size:1rem;
+    margin:8px 0 14px;
+    font-family:inherit;
+    resize:vertical;
+  }
+
+  textarea::placeholder, input::placeholder {
+    color:#b9b9b9;
+  }
+
+  .hidden { display:none !important; }
+
+  .q-title {
+    color:#7b1fa2;
+    font-weight:800;
+    font-size:1.15rem;
+    text-align:center;
+    margin-bottom:16px;
+    line-height:1.4;
+  }
+
+  .note {
+    font-size:.8rem;
+    color:#666;
+    text-align:center;
+    margin:8px 0 14px;
+    line-height:1.4;
+  }
+
+  .slant {
+    font-style:italic;
+    font-size:.95rem;
+    text-align:center;
+    color:#222;
+    margin-bottom:14px;
+    line-height:1.5;
+  }
+
+  .reward-item {
+    font-size:.98rem;
+    margin:10px 0;
+    line-height:1.5;
+  }
+
+  .progress {
+    text-align:center;
+    font-size:.8rem;
+    color:#999;
+    margin-bottom:12px;
+  }
+
+  #geoPopup {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+
+  #geoPopup .box {
+    background:#fff;
+    border-radius:16px;
+    max-width:380px;
+    width:100%;
+    padding:28px 22px;
+    text-align:center;
+  }
+
+  #geoPopup h3 {
+    color:#d32f2f;
+    font-size:1.15rem;
+    margin-bottom:12px;
+  }
+
+  /* ---------- COUNTRY REWARD SELECTION ---------- */
+
+  .country-rewards {
+    margin-top:18px;
+    padding:18px 14px;
+    background:#fff5f9;
+    border:2px solid #f8bbd0;
+    border-radius:14px;
+  }
+
+  .country-rewards h3 {
+    color:#7b1fa2;
+    font-size:1.1rem;
+    text-align:center;
+    margin-bottom:8px;
+  }
+
+  .country-rewards p {
+    text-align:center;
+    color:#555;
+    font-size:.9rem;
+    margin-bottom:16px;
+    line-height:1.5;
+  }
+
+  .btn-country {
+    background:#fff;
+    color:#333;
+    border:2px solid #e91e63;
+    margin-bottom:10px;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .btn-country:hover {
+    background:#fce4ec;
+  }
+
+  .btn-country span {
+    font-size:1rem;
+  }
+
+  @media (max-width:400px) {
+    h1 { font-size:1.15rem; }
+    .container { padding:22px 14px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- GEOLOCATION POPUP -->
+<div id="geoPopup">
+  <div class="box">
+    <h3>Sorry! 🙁</h3>
+    <p>
+      This survey and its rewards are currently open only to residents of the
+      <b>United States, United Kingdom, Canada, and Australia</b>.
+    </p>
+    <p style="margin-top:12px;font-size:.9rem;color:#666;">
+      We hope to expand to your region soon!
+    </p>
+    <button class="btn btn-black"
+      style="margin-top:16px;"
+      onclick="document.getElementById('geoPopup').style.display='none'">
+      OK
+    </button>
+  </div>
+</div>
+
+<!-- WELCOME PAGE -->
+<div class="container" id="pageWelcome">
+
+  <img class="banner"
+    src="https://i.imgur.com/E59bJtA.png"
+    alt="Love survey banner">
+
+  <h1>Every Love Story Begins Somewhere… Where Did Yours Begin?❤️</h1>
+
+  <h2>Where Did You Meet Your Partner – Share Your Romantic Story & Get Rewarded!</h2>
+
+  <p class="body">
+    Every couple has a beautiful story. Some met by chance, others through friends,
+    at work, online, or in the most unexpected places! We're collecting real-life
+    love stories as part of our upcoming relationship and marriage book,
+    <strong>How To Make Marriage Work</strong>.
+  </p>
+
+  <p class="body">
+    We'd love to hear how you met your special someone, what brought you together,
+    and what makes your relationship unique.
+  </p>
+
+  <p class="body">
+    As a thank-you for participating, you will be entered for chance to receive
+    special rewards, including gift cards, cash rewards, or exciting free products!
+    It only takes a minute or two to participate. Your love story could inspire
+    someone else's happily-ever-after.
+  </p>
+
+  <p class="body">
+    <span class="green">Ready to share how your love story began?</span>
+  </p>
+
+  <button class="btn btn-green" onclick="showPage('pageQ1')">
+    CLICK HERE TO TAKE THE SURVEY 💘
+  </button>
+
+</div>
+
+
+<!-- QUESTION 1 -->
+<div class="container hidden" id="pageQ1">
+
+  <div class="progress">Question 1 of 3</div>
+
+  <div class="q-title">What's Your Gender? 💑</div>
+
+  <button class="btn btn-option" onclick="pickQ1('Male')">👨 Male</button>
+  <button class="btn btn-option" onclick="pickQ1('Female')">👩 Female</button>
+
+</div>
+
+
+<!-- QUESTION 2 -->
+<div class="container hidden" id="pageQ2">
+
+  <div class="progress">Question 2 of 3</div>
+
+  <div class="q-title">
+    Where did you first meet your current partner or spouse? 💞
+  </div>
+
+  <div id="q2opts"></div>
+
+  <textarea id="q2box"
+    class="hidden"
+    placeholder="Please share with us"
+    rows="3"></textarea>
+
+  <button id="q2next"
+    class="btn btn-green hidden"
+    onclick="showPage('pageQ3')">
+    NEXT ➜
+  </button>
+
+</div>
+
+
+<!-- QUESTION 3 -->
+<div class="container hidden" id="pageQ3">
+
+  <div class="progress">Question 3 of 3</div>
+
+  <div class="q-title">
+    How did your romantic relationship begin? 💕
+  </div>
+
+  <div id="q3opts"></div>
+
+  <textarea id="q3box"
+    class="hidden"
+    placeholder="Please share with us"
+    rows="3"></textarea>
+
+  <button id="q3next"
+    class="btn btn-green hidden"
+    onclick="showPage('pageQ4')">
+    NEXT ➜
+  </button>
+
+</div>
+
+
+<!-- QUESTION 4 -->
+<div class="container hidden" id="pageQ4">
+
+  <div class="progress">
+    Question 3 of 3 (multiple answers allowed ✔️)
+  </div>
+
+  <div class="q-title">
+    What's the secret ingredient that has helped your relationship grow? 🌹
+  </div>
+
+  <div id="q4opts"></div>
+
+  <textarea id="q4box"
+    class="hidden"
+    placeholder="Share a little more about what makes your relationship special."
+    rows="3"></textarea>
+
+  <button id="q4next"
+    class="btn btn-green hidden"
+    onclick="showPage('pageEmail')">
+    NEXT ➜
+  </button>
+
+</div>
+
+
+<!-- EMAIL PAGE -->
+<div class="container hidden" id="pageEmail">
+
+  <h2 style="font-size:1.25rem;">
+    Get a Free Review Copy of Our Upcoming Book! 📖
+  </h2>
+
+  <p class="slant">
+    If you would like to receive a complimentary review copy of our upcoming book,
+    <strong>"How To Make Marriage Work,"</strong> once it's published?
+    Leave your email below.
+  </p>
+
+  <input type="email"
+    id="email"
+    placeholder="Enter your email address (optional)">
+
+  <p class="note">
+    Your email is optional. By providing it, you agree to receive information
+    about the book and its review-copy availability.
+  </p>
+
+  <button class="btn btn-black" onclick="showPage('pageReward')">
+    Submit My Love Story ❤️
+  </button>
+
+</div>
+
+
+<!-- REWARD PAGE -->
+<div class="container hidden" id="pageReward">
+
+  <h2 style="font-size:1.25rem;">
+    <strong style="color: purple;">AWESOME!!! Thanks For Your Inputs...</strong><br> Claim A GIFT Below for Sharing a Lot of Love!🎁</br>
+  </h2>
+
+  <p class="body">
+    We appreciate everyone who takes the time to share their experiences with us.
+    As a special thank-you, eligible participants may have the opportunity to receive:
+  </p>
+
+  <div class="reward-item">
+    🎁 Exciting gift cards and shopping vouchers.
+  </div>
+
+  <div class="reward-item">
+    💵 Cash rewards for selected participants.
+  </div>
+
+  <div class="reward-item">
+    🎉 Complimentary products and special gifts.
+  </div>
+
+  <div class="reward-item">
+    📖 An opportunity to receive an advance review copy of How To Make Marriage Work.
+  </div>
+
+  <p class="note">
+    Rewards are offered via our giveaway partners. Availability varies by region.
+  </p>
+
+  <!-- SHOW COUNTRY REWARDS BUTTON -->
+  <button class="btn btn-reward" onclick="toggleCountryRewards()">
+    CLICK HERE TO SEE AVAILABLE REWARDS 🎉
+  </button>
+
+
+  <!-- EXPANDABLE COUNTRY REWARD SECTION -->
+  <div id="countryRewards" class="country-rewards hidden">
+
+    <h3>🌍 Select Your Country</h3>
+
+    <p>
+      Choose your country below to explore the available rewards and offers.
+    </p>
+
+    <!-- UNITED STATES -->
+    <button class="btn btn-country" onclick="goReward('US')">
+      <span>🇺🇸 United States Rewards</span>
+      <span>➜</span>
+    </button>
+
+    <!-- UNITED KINGDOM -->
+    <button class="btn btn-country" onclick="goReward('GB')">
+      <span>🇬🇧 United Kingdom Rewards</span>
+      <span>➜</span>
+    </button>
+
+    <!-- CANADA -->
+    <button class="btn btn-country" onclick="goReward('CA')">
+      <span>🇨🇦 Canada Rewards</span>
+      <span>➜</span>
+    </button>
+
+    <!-- AUSTRALIA -->
+    <button class="btn btn-country" onclick="goReward('AU')">
+      <span>🇦🇺 Australia Rewards</span>
+      <span>➜</span>
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* ---------- GEO GATE: US, UK, CA, AU ONLY ---------- */
+
+fetch('https://ipapi.co/json/')
+  .then(r => r.json())
+  .then(d => {
+
+    const allowed = ['US','GB','CA','AU'];
+
+    if (!allowed.includes(d.country_code)) {
+      document.getElementById('geoPopup').style.display = 'flex';
+    } else {
+      window.__country = d.country_code;
+    }
+
+  })
+  .catch(() => {
+    /* If lookup fails, allow access */
+  });
+
+
+/* ---------- FLOATING EMOJIS ---------- */
+
+const emojis = [
+  '❤️','💕','💖','💘','💝',
+  '😍','🌹','✨','💞','😘'
+];
+
+for (let i = 0; i < 18; i++) {
+
+  const s = document.createElement('span');
+
+  s.className = 'float-emoji';
+  s.textContent = emojis[i % emojis.length];
+
+  s.style.left = Math.random() * 96 + 'vw';
+  s.style.fontSize = (18 + Math.random() * 22) + 'px';
+  s.style.animationDuration = (7 + Math.random() * 9) + 's';
+  s.style.animationDelay = (Math.random() * 10) + 's';
+
+  document.body.appendChild(s);
+
+}
+
+
+/* ---------- PAGE NAVIGATION ---------- */
+
+function showPage(id) {
+
+  document.querySelectorAll('.container').forEach(p =>
+    p.classList.add('hidden')
+  );
+
+  const el = document.getElementById(id);
+
+  el.classList.remove('hidden');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+/* ---------- Q1: GENDER ---------- */
+
+function pickQ1(gender) {
+  showPage('pageQ2');
+}
+
+
+/* ---------- Q2 ---------- */
+
+const q2opts = [
+  '💻 Through a dating app or social media',
+  '🎓 At school, college, or university',
+  '💼 At work or through business',
+  '🧑‍🤝‍🧑 Through friends or family',
+  '🎉 At a party, event, or social gathering',
+  '⛪ At church or another place of worship',
+  '✈️ While travelling or on vacation',
+  '✨ Somewhere unexpected (tell us below)'
+];
+
+let q2picked = false;
+
+document.getElementById('q2opts').innerHTML =
+  q2opts.map((o,i) =>
+    `<button class="btn btn-option" data-i="${i}" onclick="pickQ2(${i})">${o}</button>`
+  ).join('');
+
+
+function pickQ2(i) {
+
+  q2picked = true;
+
+  document.querySelectorAll('#q2opts .btn-option').forEach(b =>
+    b.style.background = '#fff'
+  );
+
+  document.querySelector(`#q2opts .btn-option[data-i="${i}"]`)
+    .style.background = '#f8bbd0';
+
+  if (i === 7) {
+
+    document.getElementById('q2box').classList.remove('hidden');
+    document.getElementById('q2next').classList.remove('hidden');
+
+  } else {
+
+    document.getElementById('q2box').classList.add('hidden');
+    document.getElementById('q2next').classList.add('hidden');
+
+    showPage('pageQ3');
+
+  }
+
+}
+
+
+/* ---------- Q3 ---------- */
+
+const q3opts = [
+  '💘 It was love at first sight! ❤️',
+  '🧑‍🤝‍🧑 We started as friends before falling in love',
+  '👉 One of us made the first move',
+  '📱 We connected online and eventually met in person',
+  '🌸 It happened unexpectedly and naturally',
+  '👨‍👩‍👧 Our friends or family introduced us',
+  '💌 Other'
+];
+
+document.getElementById('q3opts').innerHTML =
+  q3opts.map((o,i) =>
+    `<button class="btn btn-option" data-i="${i}" onclick="pickQ3(${i})">${o}</button>`
+  ).join('');
+
+
+function pickQ3(i) {
+
+  document.querySelectorAll('#q3opts .btn-option').forEach(b =>
+    b.style.background = '#fff'
+  );
+
+  document.querySelector(`#q3opts .btn-option[data-i="${i}"]`)
+    .style.background = '#f8bbd0';
+
+  if (i === 6) {
+
+    document.getElementById('q3box').classList.remove('hidden');
+    document.getElementById('q3next').classList.remove('hidden');
+
+  } else {
+
+    document.getElementById('q3box').classList.add('hidden');
+    document.getElementById('q3next').classList.add('hidden');
+
+    showPage('pageQ4');
+
+  }
+
+}
+
+
+/* ---------- Q4: MULTI-SELECT ---------- */
+
+const q4opts = [
+  '🤝 Trust, honesty, and communication',
+  '❤️ Love, affection, and romance',
+  '🕊️ Patience, understanding, and forgiveness',
+  '🎯 Shared goals and commitment',
+  '😂 Laughter, friendship, and spending quality time',
+  '🙏 Faith and shared values',
+  '🌱 We\'re still discovering what works for us',
+  '💬 More to share'
+];
+
+const q4picked = new Set();
+
+document.getElementById('q4opts').innerHTML =
+  q4opts.map((o,i) =>
+    `<button class="btn btn-option" data-i="${i}" onclick="pickQ4(${i})">${o}</button>`
+  ).join('');
+
+
+function pickQ4(i) {
+
+  const btn = document.querySelector(`#q4opts .btn-option[data-i="${i}"]`);
+
+  if (q4picked.has(i)) {
+
+    q4picked.delete(i);
+    btn.style.background = '#fff';
+
+    if (i === 7) {
+      document.getElementById('q4box').classList.add('hidden');
+    }
+
+  } else {
+
+    q4picked.add(i);
+    btn.style.background = '#f8bbd0';
+
+    if (i === 7) {
+      document.getElementById('q4box').classList.remove('hidden');
+    }
+
+  }
+
+  if (q4picked.size > 0) {
+
+    document.getElementById('q4next').classList.remove('hidden');
+
+  } else {
+
+    document.getElementById('q4next').classList.add('hidden');
+
+  }
+
+}
+
+
+/* ---------- REWARD LINKS BY COUNTRY ---------- */
+
+/* Existing country-specific reward URLs */
+
+const rewardLinks = {
+
+  US: 'https://zed.hoprly.com/a?p=o0J6outI1xKWhAF&o=f0J7ulDIG3lFXpD&s1=SUBID1HERE&s2=SUBID2HERE',
+
+  GB: 'https://zed.hoprly.com/a?p=o0J6outI1xKWhAF&o=f0J6oYhpYKlOeDj&s1=SUBID1HERE&s2=SUBID2HERE',
+
+  CA: 'https://zed.hoprly.com/a?p=o0J6outI1xKWhAF&o=f0J6oYoXdtU5LST&s1=SUBID1HERE&s2=SUBID2HERE',
+
+  AU: 'https://zed.hoprly.com/a?p=o0J6outI1xKWhAF&o=f0J7BzYJgLiwKGI&s1=SUBID1HERE&s2=SUBID2HERE'
+
+};
+
+
+/* ---------- TOGGLE COUNTRY REWARD SECTION ---------- */
+
+function toggleCountryRewards() {
+
+  const rewards = document.getElementById('countryRewards');
+
+  rewards.classList.toggle('hidden');
+
+  if (!rewards.classList.contains('hidden')) {
+
+    rewards.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest'
+    });
+
+  }
+
+}
+
+
+/* ---------- REDIRECT TO SELECTED COUNTRY REWARD ---------- */
+
+function goReward(country) {
+
+  if (rewardLinks[country]) {
+
+    window.location.href = rewardLinks[country];
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
